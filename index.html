@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>המסע שלי לירידה במשקל</title>
+<meta name="claude:search" content="אפליקציה אישית לירידה במשקל עד תאריך יעד: מחשבת יעד קלוריות יומי, מציגה תפריט יומי עם מתכונים לפי ארוחות ושעות, ותוכנית אימונים מדורגת של סקווטים, שכיבות סמיכה, כפיפות בטן ומתח. עיצוב כהה בסגנון אפליקציית כושר פרימיום עם הדגשות זהב, טיימר מנוחה ומעקב סטים. דמות תלת-ממד משתנה לפי ההתקדמות, נותנת טיפים ומרביצה אגרופים בלחיצה, ואפשר ליצור דמות שדומה לכם מתמונה. יומן אוכל בטקסט או בצילום עם הערכת קלוריות, ומעקב משקל בגרף.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -209,14 +210,73 @@ body.login>header,body.login>main,body.login>nav,body.login #restbar,body.login 
 #fembox svg{height:82%;filter:drop-shadow(0 0 22px #e2b84f33)}
 #fembox small{color:var(--mut);font-size:13px;margin-top:4px}
 body.fem.nofemimg #fembox{display:flex}body.fem.nofemimg #charbox{display:none}
+
+/* ===== v2 redesign: clean + game + timeline ===== */
+#gtop{display:flex;gap:8px;flex-wrap:wrap;padding-top:10px}
+body:not([data-v=today]) #gtop{display:none}
+.gchip{background:#16161a;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.gchip.g{color:var(--gold);border-color:#e2b84f55}
+.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding-top:2px;padding-bottom:10px}
+.hero .stage{order:-1}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.stage{height:clamp(250px,38vh,320px)}}
+.hero h1{font-size:clamp(20px,3vw,30px);line-height:1.2}
+.kick{font-size:15px;color:var(--ink);margin-bottom:4px}
+#sub{font-size:14px!important;color:var(--mut);margin-top:6px!important}
+#stats{display:block;margin-top:10px}
+.kring{width:min(170px,100%);margin:0 auto}
+.hint{font-size:11.5px;line-height:1.3}#fithint{display:none}
+.hero .bubble{inset-inline-start:6px;inset-inline-end:-96%;max-width:none;bottom:auto;top:10px}
+.xpc{background:linear-gradient(180deg,#18181c,#121215);border:1px solid #25252a;border-radius:18px;padding:12px 14px;margin-bottom:14px}
+.xpc .row{font-size:14px}.xpc .bar{height:9px;margin-top:8px}
+.tlc{background:linear-gradient(180deg,#18181c,#121215);border:1px solid #25252a;border-radius:20px;padding:16px 14px;margin-bottom:14px}
+.tlc h2{margin:0;font-size:20px}
+.kcal{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin:10px 0 4px}.kcal .bar{flex:1;height:7px;margin:0}
+.tl{position:relative;margin-top:8px}
+.tl:before{content:"";position:absolute;inset-inline-start:17px;top:22px;bottom:22px;width:2px;background:#2a2a30}
+.ti{display:flex;gap:10px;align-items:center;margin:9px 0;position:relative}
+.ti .dot{width:36px;height:36px;border-radius:50%;background:#1c1c21;border:1px solid #2a2a30;display:grid;place-items:center;flex:none;z-index:1;font-size:16px}
+.ti.ok .dot{background:var(--good);border-color:var(--good);color:#06240f;font-weight:900}
+.ti.now .dot{background:var(--gg);border:0;box-shadow:0 0 0 5px #e2b84f33}
+.ti .bx{flex:1;min-width:0;background:#16161a;border:1px solid #23232a;border-radius:14px;padding:9px 11px;display:flex;align-items:center;gap:8px}
+.ti .bx>div{flex:1;min-width:0}
+.ti .bx b{font-size:15px;display:block}.ti .bx small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ti.ok .bx b{color:#8a857e}
+.ti.now .bx{background:var(--gg);border:0;color:#1a1405}.ti.now .bx small{color:#3b2f12}
+.ti .pt{color:var(--gold);font-weight:800;font-size:13px;white-space:nowrap}.ti.ok .pt{color:var(--good)}.ti.now .pt{color:#1a1405}
+.ti .bx button{min-height:32px;padding:4px 10px;font-size:13px;white-space:nowrap;flex:none}
+.ti.now .bx button{background:#1a1405;color:var(--gold);border:0;box-shadow:none;min-height:38px;padding:6px 14px;font-size:14px}
+.tmore{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tiles.one{grid-template-columns:minmax(0,1fr)}
+.tabbar a.fabw{flex:0 0 auto;max-width:none;background:none!important;padding:0}
+.fab{width:58px;height:58px;border-radius:50%;background:var(--gg);color:#1a1405;display:grid;place-items:center;margin-top:-26px;box-shadow:0 8px 22px #e2b84f40;border:4px solid var(--bg)}
+#sheet{position:fixed;inset:0;z-index:60;display:none}
+#sheet.on{display:block}
+#sheet .shbg{position:absolute;inset:0;background:#000b}
+#sheet .shp{position:absolute;bottom:0;inset-inline:0;max-width:560px;margin:0 auto;background:#16161a;border-top:1px solid #e2b84f66;border-radius:26px 26px 0 0;padding:20px 16px calc(22px + env(safe-area-inset-bottom));text-align:center;animation:shup .25s ease-out}
+@keyframes shup{from{transform:translateY(40px);opacity:0}}
+#sheet h3{font-size:20px;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fgrid button{display:flex!important;flex-direction:column!important;align-items:center;justify-content:center;gap:4px;min-height:84px;background:#1c1c21;color:var(--ink);border:1px solid #2a2a30;box-shadow:none;font-weight:700;font-size:15px}
+.fgrid button i{font-style:normal;font-size:28px}
+.celeb img{height:170px;display:block;margin:-70px auto 0;filter:drop-shadow(0 10px 20px #000)}
+.celeb .bigp{font:900 54px Rubik,sans-serif;color:var(--gold);line-height:1.1}
+#toast{position:fixed;top:18px;left:50%;transform:translate(-50%,-20px);background:var(--gg);color:#1a1405;font:800 18px Rubik,sans-serif;padding:8px 18px;border-radius:99px;z-index:70;opacity:0;transition:.3s;pointer-events:none;box-shadow:0 8px 24px #0008}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#undobar{position:fixed;bottom:84px;left:50%;transform:translate(-50%,20px);display:flex;align-items:center;gap:12px;background:#1d1d22;border:1px solid #e2b84f66;color:var(--txt,#eee);padding:8px 10px 8px 16px;border-radius:14px;z-index:65;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 8px 24px #0008;font-size:15px}
+#undobar.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#undobar button{background:none;border:0;color:var(--gold);font:800 15px Rubik,sans-serif;padding:6px 8px;cursor:pointer}
+.setcur .step b{font-size:56px;color:var(--gold);min-width:90px}
+.list li button{flex:none}
+.woopts summary{color:var(--mut);font-size:14px;cursor:pointer;margin-top:12px}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset="1" stop-color="#a77a1c"/></linearGradient></defs><g fill="url(#lg)"><rect x="11" y="1" width="8" height="8" transform="rotate(45 15 5)"/><rect x="1" y="11" width="8" height="8" transform="rotate(45 5 15)"/><rect x="21" y="11" width="8" height="8" transform="rotate(45 25 15)"/><rect x="11" y="21" width="8" height="8" transform="rotate(45 15 25)"/></g></svg><div><b>המסע שלי</b><small>הגוף שלך, הכללים שלך</small></div><button type="button" class="who" data-act="switch" aria-label="החלפת משתמש"><span id="who"></span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3l4 4-4 4M20 7H8M8 21l-4-4 4-4M4 17h12"/></svg></button></div>
+ <div class="wrap" id="gtop"></div>
  <div class="wrap hero">
   <div>
-   <div class="kick" id="kick">יעד: 7 בפברואר 2027</div>
+   <div class="kick" id="kick"></div>
    <h1 id="headline">בואו נבנה לך תוכנית</h1>
    <p id="sub" style="margin:10px 0 0;font-size:17px">ממלאים פרטים פעם אחת, והאפליקציה מחשבת יעד קלוריות, תפריט ואימונים עד תאריך היעד.</p>
    <div class="stats" id="stats"></div>
@@ -228,7 +288,7 @@ body.fem.nofemimg #fembox{display:flex}body.fem.nofemimg #charbox{display:none}
   </div>
  </div>
 </header>
-<nav class="tabbar"><a href="#today" data-v="today"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>בית</span></a><a href="#food" data-v="food"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a3 3 0 0 0 3 3v7M7 3v5M10 3v5M4 3v5a3 3 0 0 0 3 3M17 21V3c-2 1-3 4-3 8h3"/></svg><span>אוכל</span></a><a href="#workout" data-v="workout"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>אימון</span></a><a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>התקדמות</span></a><a href="#profile" data-v="profile"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>פרופיל</span></a></nav>
+<nav class="tabbar"><a href="#today" data-v="today"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>היום</span></a><a href="#workout" data-v="workout"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg><span>אימון</span></a><a class="fabw" role="button" tabindex="0" data-act="fab" aria-label="הוספה מהירה"><span class="fab"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></a><a href="#progress" data-v="progress"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>התקדמות</span></a><a href="#profile" data-v="profile"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>אני</span></a></nav>
 <main class="wrap">
  <section class="view" id="v-today"></section>
  <section class="view" id="v-food"></section>
@@ -238,6 +298,9 @@ body.fem.nofemimg #fembox{display:flex}body.fem.nofemimg #charbox{display:none}
 </main>
 <div class="sync" id="sync">טוען נתונים…</div>
 <div id="login"></div>
+<div id="sheet"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="undobar" role="status" aria-live="polite"></div>
 <input type="file" id="file" accept="image/*" hidden>
 <input type="file" id="cfile" accept="image/*" hidden>
 <div id="restbar" role="timer" aria-live="off"><div class="wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e2b84f" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><div class="rt"><small>מנוחה</small><b id="restT">1:00</b></div><button class="ghost" data-act="rest" data-d="-15"><bdi dir="ltr">−15</bdi> שנ׳</button><button class="ghost" data-act="rest" data-d="15"><bdi dir="ltr">+15</bdi> שנ׳</button><button data-act="restskip" aria-label="דלג על המנוחה" style="width:56px;padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="#1a1405" aria-hidden="true"><path d="M17 5l-10 7 10 7z M6 5h2v14H6z"/></svg></button></div></div>
@@ -255,19 +318,33 @@ body.fem.nofemimg #fembox{display:flex}body.fem.nofemimg #charbox{display:none}
   var root="f/"+key+"/";res(Object.freeze({collection:function(p){return fs.collection(root+p)},doc:function(p){return fs.doc(root+p)}}))}catch(e){res(null)}});return dbP}
  /* Everyone with the link shares one space; each person signs in inside the app with a username and password. */
  var user=Object.freeze({id:function(){return Promise.resolve("web")}});
- /* Food estimates via Gemini. API key + model live in Firestore doc ai/main {gk, model}, never in this file. */
- var smP=null;
+ /* Food estimates via Gemini. The Gemini key is kept only on this device (localStorage "wlgk"), never in the shared database, so others with the link can't read it. */
+ var GK="wlgk",GM="wlgm",smP=null;
+ function lsGet(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+ function lsSet(k,v){try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}}
  function b64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(blob)})}
- function getSample(){if(smP)return smP;smP=getDb().then(function(d){if(!d)return null;return d.doc("ai/main").get().then(function(sn){var c=sn.exists?sn.data():null;if(!c||!c.gk)return null;
-  var model=c.model||"gemini-2.5-flash";
+ /* one-time move: a key saved earlier in the shared database is copied to this device (delete it there afterwards) */
+ var migP=null;
+ function migrate(){if(migP)return migP;migP=lsGet(GK)?Promise.resolve():getDb().then(function(d){if(!d)return;return d.doc("ai/main").get().then(function(sn){var c=sn.exists?sn.data():null;if(c&&c.gk&&!lsGet(GK)){lsSet(GK,c.gk);if(c.model)lsSet(GM,c.model)}})}).catch(function(){});return migP}
+ function getSample(){if(smP)return smP;smP=migrate().then(function(){var gk=lsGet(GK);if(!gk)return null;
+  var model=lsGet(GM)||"gemini-2.5-flash";
   async function json(input,opts){opts=opts||{};var parts=[{text:String(input)}];
    for(var i=0;i<(opts.images||[]).length;i++){var b=opts.images[i];parts.push({inline_data:{mime_type:b.type||"image/jpeg",data:await b64(b)}})}
-   var r;try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+encodeURIComponent(c.gk),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:{responseMimeType:"application/json",temperature:0.2}})})}catch(e){throw{code:"network"}}
+   var r;try{r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":gk},body:JSON.stringify({contents:[{role:"user",parts:parts}],generationConfig:{responseMimeType:"application/json",temperature:0.2}})})}catch(e){throw{code:"network"}}
    if(r.status===429)throw{code:"rate_limited"};if(!r.ok)throw{code:"api_"+r.status};
    var j=await r.json(),t=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&(j.candidates[0].content.parts||[]).map(function(x){return x.text||""}).join("");
    if(!t)throw{code:"invalid_json"};
    t=t.trim().replace(/^```(?:json)?\s*/,"").replace(/```$/,"");try{return JSON.parse(t)}catch(e){throw{code:"invalid_json"}}}
-  return Object.freeze({json:json,limits:function(){return Promise.resolve({images:{maxCount:4}})}})})}).catch(function(){return null});return smP}
+  return Object.freeze({json:json,limits:function(){return Promise.resolve({images:{maxCount:4}})}})}).catch(function(){return null});return smP}
+ /* a small card at the bottom of "הפרטים שלי" to add or remove the Gemini key on this device */
+ function gkCard(){var v=document.getElementById("v-profile");if(!v||!v.firstChild||document.getElementById("wlgkc"))return;
+  var has=!!lsGet(GK),c=document.createElement("div");c.className="card";c.id="wlgkc";c.style.marginTop="16px";
+  c.innerHTML='<h2>זיהוי אוכל חכם</h2><p class="mut" style="margin-top:0">'+(has?'מפתח Gemini שמור במכשיר הזה, והערכות האוכל נעשות בעזרתו.':'בלי מפתח, ההערכות נעשות לפי מאגר בסיסי. אפשר להוסיף מפתח Gemini משלך.')+' המפתח נשמר רק במכשיר הזה ולא נשלח למאגר המשותף.</p>'+
+   '<div class="row"><input id="wlgki" type="password" autocomplete="off" placeholder="'+(has?'מפתח חדש':'מפתח Gemini')+'" aria-label="מפתח Gemini" style="flex:1;min-width:180px"><button type="button" id="wlgks">שמירה</button>'+(has?'<button type="button" class="ghost" id="wlgkd">הסרה מהמכשיר</button>':'')+'</div>';
+  v.appendChild(c);
+  document.getElementById("wlgks").onclick=function(){var x=document.getElementById("wlgki").value.trim();if(!x)return;lsSet(GK,x);smP=null;location.reload()};
+  var d=document.getElementById("wlgkd");if(d)d.onclick=function(){lsSet(GK,"");lsSet(GM,"");smP=null;location.reload()}}
+ document.addEventListener("DOMContentLoaded",function(){var v=document.getElementById("v-profile");if(v)new MutationObserver(gkCard).observe(v,{childList:true})});
  window.claude={use:function(n){return n==="db"?getDb():n==="user"?Promise.resolve(key?user:null):n==="sample"?getSample():Promise.resolve(null)}};
  if(!key)document.addEventListener("DOMContentLoaded",function(){var o=document.createElement("div");o.setAttribute("role","alert");
   o.style.cssText="position:fixed;inset:0;z-index:99999;background:#0b0b0d;color:#f3efe6;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;font:500 18px/1.6 Heebo,system-ui,sans-serif";
@@ -289,7 +366,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const nf=(v,d=1)=>Number(v).toLocaleString('he-IL',{maximumFractionDigits:d});
 const DAYN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
 const fmtD=s=>{const d=pd(s);return 'יום '+DAYN[d.getDay()]+', '+d.getDate()+'.'+(d.getMonth()+1)};
-const TARGET_DEFAULT='2027-02-07';
+const defTarget=()=>addDays(today(),56);
 
 // ---------- users, state & storage ----------
 // Users of the app ("players") are kept per Claude account, private: data/users/<uid>/lists/players/<id>.
@@ -341,7 +418,7 @@ async function flush(){
  if(queue.size){clearTimeout(flushT);flushT=setTimeout(flush,1500)}
 }
 function setSync(m){
- $('#sync').textContent=m==='cloud'?'המשתמשים והתוכניות נשמרים בענן ומחכים לכם בכל ביקור, מכל מכשיר.':m==='err'?'שמירה בענן נכשלה כרגע. הנתונים שמורים במכשיר הזה וננסה שוב.':'הנתונים נשמרים בדפדפן הזה בלבד.';
+ $('#sync').textContent=m==='cloud'?'המשתמשים והתוכניות נשמרים בחשבון שלך ומחכים לך בכל ביקור.':m==='err'?'שמירה בחשבון נכשלה כרגע. הנתונים שמורים במכשיר הזה וננסה שוב.':'הנתונים נשמרים בדפדפן הזה בלבד.';
 }
 async function loadPlayerCloud(p){
  if(!db||!dbReady)return;
@@ -353,7 +430,7 @@ async function loadPlayerCloud(p){
    const pr=ps.data();
    const fresh=blank();fresh.profile=p.legacy?{...pr}:{...(pr.v||{})};
    kinds.forEach((k,i)=>snaps[i].docs.forEach(s=>{const v=s.data();if(v&&v.key!=null)fresh[k][v.key]=v.v}));
-   state=fresh;if(location.hash==='#profile')location.hash='today';
+   state=fresh;
    for(const it of queue.values())if(it.pid===p.id&&it.kind!=='player')apply(it.kind,it.key,it.val);
   }else if(state.profile&&!(ps.metadata&&ps.metadata.fromCache)){
    enqueue(p,'profile','p',state.profile);
@@ -364,7 +441,7 @@ async function loadPlayerCloud(p){
 }
 function enter(p){
  if(cur&&cur!==p)flush();
- cur=p;sexSel=null;try{localStorage.setItem(LSC,p.id)}catch(e){}
+ cur=p;sexSel=null;
  state=readLocal(p);
  for(const it of queue.values())if(it.pid===p.id&&it.kind!=='player')apply(it.kind,it.key,it.val);
  document.body.classList.remove('login');
@@ -386,7 +463,7 @@ const ANIM=['guard','jab1','jab2','hook1','hook2','t1','t2','t3','t4','t5'];CH_N
 const BUILTIN={m:{base:'char/'},f:{base:'char/f/'},u1:{name:'יובל (מתמונה)',base:'char/u1/',punch:true,anim:true}};
 let chars=[];try{const a=JSON.parse(localStorage.getItem('wl-chars')||'[]');if(Array.isArray(a))chars=a.filter(c=>c&&c.id&&c.imgs)}catch(e){}
 const saveCharsLocal=()=>{try{localStorage.setItem('wl-chars',JSON.stringify(chars))}catch(e){}};
-const chOf=p=>p?(p.ch!=null&&p.ch!=='u1'?p.ch:''):'';
+const chOf=p=>p?(p.ch!=null?p.ch:(p.legacy?'u1':'')):'';
 function charKey(p,sex){const k=chOf(p);if(k&&(BUILTIN[k]||chars.some(c=>'g:'+c.id===k)))return k;return (sex||p?.sex)==='f'?'f':'m'}
 function chSrc(k,n){
  const b=BUILTIN[k];
@@ -421,6 +498,7 @@ function showLogin(){
  if(loginMode==='setpw'&&setPwFor){
   body=`<h1>בחירת סיסמה</h1><p class="mut" style="margin:0 0 8px">למשתמש <b>${esc(setPwFor.name)}</b> עוד אין סיסמה. בחרו סיסמה (לפחות 4 תווים). מעכשיו רק מי שיודע אותה ייכנס.</p>
   <form id="lform" autocomplete="off">${pass('lpass','סיסמה חדשה','new-password')}${pass('lpass2','שוב את הסיסמה','new-password')}
+   <label class="lkeep" style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;color:var(--mut);cursor:pointer"><input id="lkeep" type="checkbox" checked style="width:18px;height:18px;margin:0"> להישאר מחובר במכשיר הזה</label>
    <button style="width:100%;margin-top:14px"${loginBusy?' disabled':''}>שמירה וכניסה</button>
    <button type="button" class="ghost" style="width:100%;margin-top:8px" data-act="lmode" data-m="in">ביטול</button></form>`;
  }else if(loginMode==='new'){
@@ -430,6 +508,7 @@ function showLogin(){
    ${pass('lpass','סיסמה (לפחות 4 תווים)','new-password')}${pass('lpass2','שוב את הסיסמה','new-password')}
    <p class="mut" style="margin:14px 0 8px">בחרו דמות:</p>
    <div class="csel" role="radiogroup" aria-label="דמות">${[['m','זכר','char/neutral.webp'],['f','נקבה','char/f/neutral.webp']].map(([k,l,src])=>`<button type="button" role="radio" aria-checked="${loginSex===k}" class="cpick ${loginSex===k?'on':''}" data-act="lsex" data-s="${k}"><span class="pav"><img src="${src}" alt=""></span><b>${l}</b></button>`).join('')}</div>
+   <label class="lkeep" style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;color:var(--mut);cursor:pointer"><input id="lkeep" type="checkbox" checked style="width:18px;height:18px;margin:0"> להישאר מחובר במכשיר הזה</label>
    <button style="width:100%;margin-top:14px"${loginBusy?' disabled':''}>יצירת משתמש</button>
   </form>`;
  }else{
@@ -437,6 +516,7 @@ function showLogin(){
   <form id="lform" autocomplete="off">
    <input id="lname" maxlength="24" placeholder="שם משתמש" aria-label="שם משתמש" autocomplete="username" required style="width:100%">
    ${pass('lpass','סיסמה','current-password')}
+   <label class="lkeep" style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:15px;color:var(--mut);cursor:pointer"><input id="lkeep" type="checkbox" checked style="width:18px;height:18px;margin:0"> להישאר מחובר במכשיר הזה</label>
    <button style="width:100%;margin-top:14px"${loginBusy?' disabled':''}>${loginBusy?'בודק…':'כניסה'}</button>
   </form>`;
  }
@@ -444,14 +524,14 @@ function showLogin(){
   <div class="brand" style="justify-content:center;padding:0"><div style="text-align:center"><b style="font-size:30px">המסע שלי</b><small>הגוף שלך, הכללים שלך</small></div></div>
   ${body}
   <p class="lmsg" id="lmsg" role="status">${esc(loginMsg)}</p>
-  <p class="mut" style="font-size:13px;margin-top:14px">הסיסמה שומרת שכל משתמש רואה רק את התוכנית שלו באפליקציה. היא לא נשמרת בעצמה, רק קוד מוצפן שלה. כל המשתמשים נשמרים באותו מאגר, שפתוח לכל מי שיש לו את הקישור, אז זו לא הגנה כמו בבנק.</p>
+  <p class="mut" style="font-size:13px;margin-top:14px">הסיסמה שומרת שכל משתמש רואה רק את התוכנית שלו באפליקציה. היא לא נשמרת בעצמה, רק קוד מוצפן שלה. כל המשתמשים נשמרים בחשבון Claude אחד, אז זו לא הגנה כמו בבנק.</p>
  </div>`;
  L.querySelectorAll('input').forEach(i=>{if(keep[i.id]!=null&&i.type!=='password')i.value=keep[i.id]});
 }
 function lfail(m){loginMsg=m;loginBusy=false;showLogin()}
 async function login(){
  if(loginBusy)return;
- const name=normName($('#lname')?.value),pass=$('#lpass')?.value||'',pass2=$('#lpass2')?.value;
+ const name=normName($('#lname')?.value),pass=$('#lpass')?.value||'',pass2=$('#lpass2')?.value,keepIn=$('#lkeep')?$('#lkeep').checked:true;
  if(!window.crypto||!crypto.subtle)return lfail('הדפדפן לא תומך בסיסמאות מאובטחות.');
  loginBusy=true;loginMsg='';
  // wait for the saved users, so a password saved in the cloud is not missed
@@ -478,7 +558,7 @@ async function login(){
   if(!(await checkPw(p,pass)))return lfail('שם משתמש או סיסמה שגויים.');
   done(p);
  }catch(e){lfail('משהו השתבש. נסו שוב.')}
- function done(p){loginBusy=false;p.last=Date.now();savePlayer(p);loginMsg='';enter(p)}
+ function done(p){loginBusy=false;p.last=Date.now();savePlayer(p);loginMsg='';try{if(keepIn)localStorage.setItem(LSC,p.id);else localStorage.removeItem(LSC)}catch(e){}enter(p)}
 }
 let bootDone;const booted=new Promise(r=>bootDone=r);
 (async()=>{
@@ -599,6 +679,9 @@ const EX=[
 const SETS=3;
 const isWorkDay=s=>[0,2,4].includes(pd(s).getDay());
 function weekNo(){const p=state.profile;if(!p)return 1;return clamp(Math.floor(diffDays(p.startDate,today())/7)+1,1,8)}
+const realWeek=()=>{const p=state.profile;return p?Math.max(1,Math.floor(diffDays(p.startDate,today())/7)+1):1};
+function endBanner(){const p=state.profile;if(!p||diffDays(today(),p.targetDate)>0)return '';const c=calc(),done=c&&c.remaining<=0;
+ return `<div class="card endb" style="border-color:#e2b84f88;margin-bottom:14px"><h2 style="margin-bottom:6px">${done?'הגעת ליעד! 🎉':'תאריך היעד הגיע'}</h2><p class="mut" style="margin:0 0 12px">${done?'אפשר לבחור יעד חדש, או להמשיך לשמור על המשקל.':'אפשר לבחור תאריך יעד חדש, והתוכנית תחושב מחדש לפי המשקל של היום.'}</p>${view==='profile'?'':`<button class="sm" data-act="go" data-v="profile">לבחירת יעד חדש</button>`}</div>`}
 const lvl=()=>clamp(weekNo()-1+(state.profile?.level||0),0,7);
 function woDone(date){const w=state.workouts[date];if(!w)return false;if(w.walk)return true;return EX.every(e=>doneN(w,e.k)>=setsN(w,e.k))}
 
@@ -620,7 +703,7 @@ function localGuess(text){
  return items;
 }
 
-// ---------- AI ----------
+// ---------- AI (ask Claude) ----------
 let sample=null,imgOK=false;
 (async()=>{try{if(!window.claude?.use)return;sample=await window.claude.use('sample');if(sample&&sample.limits){const l=await sample.limits();imgOK=!!(l&&l.images)}renderAll()}catch(e){}})();
 function parseJ(t){if(t&&typeof t==='object')return t;const m=String(t||'').match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}
@@ -675,7 +758,7 @@ function tip(){
  if(ctx&&e===0&&h>=10)return 'עוד לא רשמת מה אכלת היום. רישום של כל ביס הוא הכלי החזק ביותר לירידה.';
  if(ctx&&left>0&&h>=18)return `נשארו לך ${nf(left,0)} קק״ל להיום. ארוחת ערב עשירה בחלבון תשמור עליך שבע עד הבוקר.`;
  if(Math.random()<.75)return bankTip();
- return pick(['מצוין! ממשיכים ככה. שתייה של '+c.water+' כוסות מים ביום עוזרת להרגיש שובע.','יפה מאוד! הליכה קצרה אחרי ארוחה מייצבת את הסוכר ומפחיתה נשנושים.','אתה בדרך הנכונה. הכן מראש את הצהריים של מחר כדי לא להיגרר לג׳אנק.','כל ארוחה עם מנת חלבון בגודל כף היד, וכך פחות רעב בין הארוחות.']);
+ return pick(['מצוין! ממשיכים ככה. שתייה של '+c.water+' כוסות מים ביום עוזרת להרגיש שובע.','יפה מאוד! הליכה קצרה אחרי ארוחה מייצבת את הסוכר ומפחיתה נשנושים.','זה הכיוון הנכון. כדאי להכין מראש את הצהריים של מחר כדי לא להיגרר לג׳אנק.','כל ארוחה עם מנת חלבון בגודל כף היד, וכך פחות רעב בין הארוחות.']);
 }
 
 // ---------- coach tip library ----------
@@ -924,8 +1007,8 @@ function vWaist(){
 }
 const TESTS=[['push','שכיבות סמיכה ברצף'],['pull','מתח ברצף'],['sit','כפיפות בטן בדקה']];
 function vTests(){
- const T=state.tests||{},wk=weekNo(),slot=!T[1]?1:(wk>=8||T[4])?8:4,open=!T[1]||wk>=slot;
- let advice='';if(T[1]){const p=+T[1].push||0;advice=p<6?'לפי המבחן הראשון כדאי להתחיל ברמה קלה יותר: לחצו "קשה לי מדי".':p>25?'אתה חזק! לחצו "קל לי מדי" כדי להעלות רמה.':'הרמה של התוכנית מתאימה לך.'}
+ const T=state.tests||{},wk=weekNo(),slot=(!T[1]||wk<4)?1:(!T[4]||wk<8)?4:8,open=slot===1||wk>=slot;
+ let advice='';if(T[1]&&T[1].push!=null){const p=+T[1].push||0;advice=p<6?'לפי המבחן הראשון כדאי להתחיל ברמה קלה יותר: לחצו "קשה לי מדי".':p>25?'התוצאה חזקה! לחצו "קל לי מדי" כדי להעלות רמה.':'הרמה של התוכנית מתאימה לך.'}
  const imp=k=>{const a=+T[1]?.[k]||0,b=+(T[8]?.[k]||T[4]?.[k])||0;return a&&b?Math.round((b-a)/a*100):null};
  return `<div class="card"><div class="row sp"><h2 style="margin:0">מבחן כושר</h2><span class="mut">שבועות 1, 4 ו-8</span></div>
   <p class="mut">עושים כל תרגיל עד שאי אפשר יותר בצורה נקייה, עם 3 דקות מנוחה ביניהם. ככה רואים את השיפור במספרים.</p>
@@ -975,7 +1058,7 @@ let view='today';
 function route(){
  let h=location.hash.slice(1);h=ALIAS[h]||h;if(!views.includes(h))h=state.profile?'today':'profile';
  if(!state.profile&&h!=='profile')h='profile';
- view=h;document.body.dataset.v=h;
+ view=h;document.body.dataset.v=h;closeSheet();
  if(cur&&window.setChar)setChar(charKey(cur,h==='profile'&&sexSel?sexSel:cur.sex));
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===h));
  document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+h));
@@ -983,15 +1066,21 @@ function route(){
 }
 function renderHero(){
  const c=calc(),p=state.profile;
- if(!c){$('#stats').innerHTML='';$('#mood').hidden=true;return}
- $('#kick').textContent=`יעד: ${p.goalKg} ק״ג פחות עד ${pd(p.targetDate).getDate()}.${pd(p.targetDate).getMonth()+1}.${pd(p.targetDate).getFullYear()}`;
- $('#headline').textContent=c.remaining<=0?'הגעת ליעד!':`עוד ${c.daysLeft} ימים, עוד ${nf(c.remaining)} ק״ג`;
- const e=eatenOn(today()).k,left=c.target-e;
- $('#sub').textContent=`יעד הקלוריות שלך היום: ${nf(c.target,0)} קק״ל. משקל יעד: ${nf(c.goalW)} ק״ג.`;
- $('#stats').innerHTML=[[nf(c.w)+' ק״ג','משקל עכשיו'],[nf(p.startWeight-c.w)+' ק״ג','ירדת עד עכשיו'],[nf(left,0),left>=0?'קק״ל נותרו היום':'קק״ל מעל היעד']].map(([a,b])=>`<div class="stat"><b>${a}</b><span>${b}</span></div>`).join('');
- const F=factors(),m=F.mood;
- $('#mood').hidden=false;$('#mood').style.setProperty('--md',m>0.4?'#36d17c':m>-0.1?'#e2b84f':'#ff6b5e');$('#mood').textContent=m>0.4?'מצב: מצוין, ממשיכים ככה':m>-0.1?'מצב: בדרך הנכונה':'מצב: צריך דחיפה קטנה';
+ if(!c){$('#stats').innerHTML='';$('#mood').hidden=true;$('#gtop').innerHTML='';return}
+ const h=new Date().getHours(),hi=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+ const nm=cur&&cur.name&&cur.name!=='התוכנית שלי'?', '+cur.name:'';
+ $('#kick').textContent=hi+nm;
+ $('#headline').textContent=c.remaining<=0?'הגעת ליעד!':`עוד ${nf(c.remaining)} ק״ג ליעד`;
+ const e=eatenOn(today()).k,left=c.target-e,lost=p.startWeight-c.w;
+ $('#sub').textContent=`${nf(c.w)} ק״ג עכשיו · ${nf(Math.abs(left),0)} קק״ל ${left>=0?'נותרו היום':'מעל היעד'}`;
+ $('#stats').innerHTML=kgRing(lost,clamp(lost/Math.max(p.goalKg,.1),0,1));
+ $('#mood').hidden=true;
+ const pts=totalPts(),L=lvlOf(pts),day=Math.max(1,diffDays(p.startDate,today())+1);
+ const stk=Math.max(streak(isCalDay),woStreak(),streak(isStepDay),streak(isWeighDay));
+ $('#gtop').innerHTML=`<span class="gchip">🔥 ${stk} ברצף</span><span class="gchip g">⭐ ${nf(pts,0)} נק׳</span><span class="gchip">שלב ${L+1} · ${day>c.totalDays?'תאריך היעד עבר':`יום ${day}/${c.totalDays}`}</span>`;
 }
+function kgRing(lost,f){const C=2*Math.PI*50;const s=(lost>0.05?'−':lost<-0.05?'+':'')+nf(Math.abs(lost));
+ return `<div class="kring"><svg viewBox="0 0 120 120" width="100%" role="img" aria-label="ירדת ${nf(lost)} ק״ג"><circle cx="60" cy="60" r="50" fill="none" stroke="#26262b" stroke-width="10"/><circle cx="60" cy="60" r="50" fill="none" stroke="url(#rg2)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*Math.max(f,.005)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><defs><linearGradient id="rg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset="1" stop-color="#a77a1c"/></linearGradient></defs><text x="60" y="62" text-anchor="middle" direction="ltr" style="fill:var(--ink);font:900 27px Rubik,sans-serif">${s}</text><text x="60" y="82" text-anchor="middle" style="fill:var(--mut);font-size:11.5px">${lost<-0.05?'ק״ג מההתחלה':'ק״ג ירדת'}</text></svg></div>`}
 function renderView(){
  const el=$('#v-'+view);
  document.querySelectorAll('section.view').forEach(x=>{if(x!==el)x.innerHTML=''});
@@ -1002,8 +1091,9 @@ function renderView(){
   (S==='steps'?`<div class="solo">${vSteps()}</div>`:S==='waist'?`<div class="solo">${vWaist()}</div>`:S==='badges'?vStreaks():S==='weeks'?vSummaries(true):vWeight());
  el.innerHTML=subtabs(view)+body;
  if(view==='progress'&&S==='weight')drawChart();
+ gameCheck();
 }
-function renderAll(){renderHero();route();if(window.setMood)setMood()}
+function renderAll(){lastPts=null;renderHero();route();if(window.setMood)setMood()}
 
 let menuDate=null;
 function ring(v,max){const C=2*Math.PI*50,p=clamp(v/max,0,1),over=v>max*1.05,left=max-v;
@@ -1042,7 +1132,7 @@ function vToday(){
   <label for="ftext">כתבו בחופשיות, למשל: ״2 ביצים, פרוסת לחם וסלט״</label>
   <textarea id="ftext" placeholder="מה אכלתי עכשיו…">${esc(pending?.text||'')}</textarea>
   <div class="row" style="margin-top:10px"><button data-act="ftext">חשב קלוריות</button>${ai&&imgOK?`<button class="ghost" data-act="photo">צילום ארוחה</button>`:''}</div>
-  ${ai?'':`<p class="mut">הערכה חכמה וזיהוי תמונות דורשים חיבור ל-AI. כרגע ההערכה מבוססת על מאגר מאכלים בסיסי, ואפשר לתקן את המספרים ידנית.</p>`}
+  ${ai?'':`<p class="mut">הערכה חכמה וזיהוי תמונות דורשים חיבור ל-Claude. כרגע ההערכה מבוססת על מאגר מאכלים בסיסי, ואפשר לתקן את המספרים ידנית.</p>`}
   ${pending?.photo?`<img class="photo" src="${pending.photo}" alt="תמונת הארוחה">`:''}
   ${res}
  </div>
@@ -1053,28 +1143,83 @@ function vToday(){
  </div>
 `;
 }
+// ---------- game: points, levels, today's timeline ----------
+const LEVELS=[[0,'מתחילים לזוז'],[250,'צוברים תנופה'],[600,'בדרך הנכונה'],[1100,'הגוף משתנה'],[1800,'בלתי ניתן לעצירה'],[2700,'מכונה'],[3800,'אלופים'],[5000,'אגדה']];
+const tmin=s=>{const[a,b]=String(s||'12:00').split(':').map(Number);return a*60+(b||0)};
+function dayTasks(d){
+ const c=calc(),items=foodOn(d),w=state.workouts[d]||{},water=state.days[d]?.water||0,st=stepsOn(d),g=stepGoal(d);
+ const meals=MEALS.map(([m,name,time])=>({k:'meal',m,time,ic:'🍽️',t:name,pt:15,done:items.some(([,f])=>f.plan===m),ent:items.find(([,f])=>f.plan===m)}));
+ {const free=meals.filter(x=>!x.done),bk=new Map();
+  // a free entry counts for the nearest open meal within 2 hours; entries near the same meal add up, and the meal is marked from 100 kcal
+  if(free.length)items.filter(([,f])=>!f.plan).forEach(en=>{const tm=tmin(en[1].time);const x=free.reduce((a,b)=>Math.abs(tmin(b.time)-tm)<Math.abs(tmin(a.time)-tm)?b:a);if(Math.abs(tmin(x.time)-tm)>120)return;const o=bk.get(x)||{k:0,ent:null};o.k+=+en[1].kcal||0;if(!o.ent||(+en[1].kcal||0)>(+o.ent[1].kcal||0))o.ent=en;bk.set(x,o)});
+  bk.forEach((o,x)=>{if(o.k>=100){x.done=true;x.ent=o.ent}})}
+ const T=[{k:'weigh',time:'07:00',ic:'⚖️',t:'שקילה',pt:10,done:isWeighDay(d)},...meals,
+  isWorkDay(d)?{k:'wo',time:'18:00',ic:'💪',t:'אימון גוף מלא',pt:50,done:woDone(d)}:{k:'walk',time:'18:00',ic:'🚶',t:'הליכה מהירה 30 דק׳',pt:30,done:!!w.walk},
+  {k:'steps',time:'21:00',ic:'👟',t:nf(g,0)+' צעדים',pt:30,done:st>=g},
+  {k:'water',time:'22:00',ic:'💧',t:(c?c.water:8)+' כוסות מים',pt:10,done:c?water>=c.water:false}];
+ return T.sort((a,b)=>tmin(a.time)-tmin(b.time));
+}
+const dayPts=d=>dayTasks(d).reduce((a,x)=>a+(x.done?x.pt:0),0);
+function totalPts(){const p=state.profile;if(!p)return 0;let s=0;for(const d of daysRange(p.startDate,today()))s+=dayPts(d);return s}
+function lvlOf(pts){let i=0;while(i<LEVELS.length-1&&pts>=LEVELS[i+1][0])i++;return i}
+let lastPts=null,lastLvl=0,woCeleb=false,toastT=null;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2200)}
+function gameCheck(){
+ if(!state.profile){lastPts=null;return}
+ const p=totalPts(),L=lvlOf(p);
+ if(lastPts!=null&&p!==lastPts){
+  renderHero();
+  const d=p-lastPts;
+  if(woCeleb||L>lastLvl)celebSheet(woCeleb?'האימון הושלם!':'עלית שלב!',d,p,L,L>lastLvl);
+  else if(d>0)toast(`+${d} נק׳ ⭐`);
+ }
+ woCeleb=false;lastPts=p;lastLvl=L;
+}
+function badVal(sel,msg){const i=$(sel);if(!i)return;i.setCustomValidity(msg);i.reportValidity();toast(msg);i.addEventListener('input',()=>i.setCustomValidity(''),{once:true})}
+let undoFn=null,undoT=0;
+function delUndo(kind,key,val,msg){const had=state[kind]&&Object.prototype.hasOwnProperty.call(state[kind],key);const old=had?JSON.parse(JSON.stringify(state[kind][key])):null;put(kind,key,val);undoFn=()=>{put(kind,key,old);refresh()};const u=$('#undobar');u.innerHTML=`<span>${esc(msg)}</span><button type="button" data-act="undodel">ביטול</button>`;u.classList.add('on');clearTimeout(undoT);undoT=setTimeout(()=>{u.classList.remove('on');undoFn=null},6000)}
+function openSheet(html){const s=$('#sheet');s.innerHTML=`<div class="shbg" data-act="shclose"></div><div class="shp" role="dialog" aria-modal="true">${html}</div>`;s.classList.add('on')}
+function closeSheet(){const s=$('#sheet');s.classList.remove('on');s.innerHTML=''}
+function celebSheet(title,d,p,L,up){
+ const src=cur?chSrc(charKey(cur),'flex'):'';
+ openSheet(`<div class="celeb">${src?`<img src="${esc(src)}" alt="">`:''}<div class="mut" style="font-weight:700">${title}</div>
+  ${d>0?`<div class="bigp" dir="ltr">+${d}</div><div class="mut">נקודות · סה״כ ${nf(p,0)}</div>`:''}
+  ${up?`<p style="margin:12px 0 0;font-size:18px"><b>שלב ${L+1}: ${LEVELS[L][1]}</b> 🎉</p>`:''}
+  <button data-act="shclose" style="width:100%;margin-top:16px">מעולה, ממשיכים</button></div>`);
+}
+function fabSheet(){
+ const ai=!!sample&&imgOK;
+ const O=[['⚖️','משקל','go','progress','weight'],['✍️','מה אכלתי','fwrite'],ai?['📷','צילום ארוחה','fphoto']:['💪','האימון של היום','go','workout','session'],['💧','כוס מים','fwater'],
+  ['👟','צעדים','go','progress','steps'],['📏','היקף מותניים','go','progress','waist'],['🏋️','תרגילים נוספים','go','workout','extra'],['📋','תפריט וקניות','go','food','menu']].filter(Boolean);
+ openSheet(`<h3>מה להוסיף?</h3><div class="fgrid">${O.map(([i,l,a,v,s])=>`<button type="button" data-act="${a}"${v?` data-v="${v}" data-s="${s}"`:''}><i>${i}</i>${l}</button>`).join('')}</div>
+  <button class="ghost" data-act="shclose" style="width:100%;margin-top:12px">סגור</button>`);
+}
 function vHome(){
- const c=calc(),t=today(),e=eatenOn(t),water=state.days[t]?.water||0,st=stepsOn(t),g=stepGoal(t);
- const items=foodOn(t),now=new Date(),hm=pad(now.getHours())+':'+pad(now.getMinutes());
- const nm=MEALS.find(([m,,time])=>!items.some(([,f])=>f.plan===m)&&time>=hm)||MEALS.find(([m])=>!items.some(([,f])=>f.plan===m));
- const r=nm&&recipeFor(t,nm[0]);
- const stk=[['ימים ביעד',streak(isCalDay)],['אימונים ברצף',woStreak()],['צעדים ביעד',streak(isStepDay)]].sort((a,b)=>b[1]-a[1])[0];
- const wt=isWorkDay(t),wd=woDone(t),w=state.workouts[t]||{};
+ const c=calc(),t=today(),T=dayTasks(t),e=eatenOn(t),water=state.days[t]?.water||0,st=stepsOn(t),g=stepGoal(t),w=state.workouts[t]||{};
+ const now=new Date(),nm=now.getHours()*60+now.getMinutes();
+ const und=T.filter(x=>!x.done),nowIt=[...und].reverse().find(x=>tmin(x.time)<=nm)||und[0];
+ const pts=totalPts(),L=lvlOf(pts),nx=LEVELS[L+1],base=LEVELS[L][0];
  const dn=EX.reduce((a,x)=>a+doneN(w,x.k),0),tot=EX.reduce((a,x)=>a+setsN(w,x.k),0);
- const go=(v,s,l)=>`<button class="tlink" data-act="go" data-v="${v}" data-s="${s}">${l} ←</button>`;
- return `${vSummaryCard()}<div class="tiles">
- ${vTipTile()}
- <div class="tile"><h3>קלוריות</h3><div class="mini">${ring(e.k,c.target)}</div>${go('food','log','רשום ארוחה')}</div>
- <div class="tile"><h3>${wt?'אימון היום':'יום מנוחה'}</h3><div class="tv">${wt?(wd?'<b style="color:var(--good)">הושלם ✓</b>':`${dn}/${tot} סטים`):(w.walk?'<b style="color:var(--good)">הלכת ✓</b>':'הליכה 30 דק׳')}</div>
-  ${wt?`<div class="bar"><i style="width:${tot?dn/tot*100:0}%"></i></div>${go('workout','session',wd?'לפרטים':'להתחיל')}`:`<button class="sm ${w.walk?'':'ghost'}" data-act="walk">${w.walk?'✓ הלכתי':'סמן שהלכתי'}</button>`}</div>
- <div class="tile"><h3>צעדים</h3><div class="tv"><b>${nf(st,0)}</b> <span class="mut">/ ${nf(g,0)}</span></div><div class="bar"><i style="width:${clamp(st/g*100,0,100)}%"></i></div>
-  <div class="row"><button class="ghost sm" data-act="steps" data-d="1000">+1,000</button>${go('progress','steps','עדכון')}</div></div>
- <div class="tile"><h3>מים</h3><div class="tv"><b>${water}</b> <span class="mut">/ ${c.water} כוסות</span></div><div class="bar"><i style="width:${clamp(water/c.water*100,0,100)}%"></i></div>
-  <div class="row"><button class="ghost sm" data-act="water" data-d="-1" aria-label="פחות כוס">−</button><button class="sm" data-act="water" data-d="1">+ כוס</button></div></div>
- <div class="tile wide"><h3>הארוחה הבאה</h3>${r?`<div class="tv"><span class="time">${nm[2]}</span> ${esc(r.n)}</div><div class="mut">${r.kcal} קק״ל · ${r.prot} גרם חלבון</div>
-  <div class="row"><button class="sm" data-act="ate" data-m="${nm[0]}">אכלתי</button>${go('food','menu','למתכון')}</div>`:'<div class="tv">כל הארוחות של היום נרשמו</div>'}</div>
- <div class="tile wide"><h3>הרצף הכי ארוך שלך</h3><div class="tv"><b style="font-size:30px;color:var(--gold)">${stk[1]}</b> ${stk[0]}</div>${go('progress','badges','כל ההישגים')}</div>
- </div>`;
+ const go=(v,s,l,cl='ghost')=>`<button class="sm ${cl}" data-act="go" data-v="${v}" data-s="${s}">${l}</button>`;
+ const row=x=>{let sub='',act='';
+  if(x.k==='weigh'){sub=x.done?nf(state.weights[t])+' ק״ג':'בבוקר, לפני האוכל';act=x.done?'':go('progress','weight','לשקילה')}
+  else if(x.k==='meal'){const r=recipeFor(t,x.m);sub=x.done&&x.ent?`${esc(x.ent[1].name)} · ${nf(x.ent[1].kcal,0)} קק״ל`:`${esc(r.n)} · ${r.kcal} קק״ל`;
+   act=x.done?'':`<button class="sm ghost" data-act="ate" data-m="${x.m}">אכלתי</button>`}
+  else if(x.k==='wo'){sub=x.done?'הושלם. כל הכבוד!':`${dn}/${tot} סטים · כ-25 דקות`;act=x.done?'':go('workout','session',dn?'להמשיך':'להתחיל ▶')}
+  else if(x.k==='walk'){sub=x.done?'הלכת היום':'יום מנוחה פעילה';act=x.done?'':`<button class="sm ghost" data-act="walk">הלכתי</button>`}
+  else if(x.k==='steps'){sub=`${nf(st,0)} עד עכשיו`;act=x.done?'':`<button class="sm ghost" data-act="steps" data-d="1000">+1,000</button>`}
+  else if(x.k==='water'){sub=`${water} מתוך ${c.water}`;act=x.done?'':`<button class="sm ghost" data-act="water" data-d="1">+ כוס</button>`}
+  const cls=x.done?'ok':x===nowIt?'now':'';
+  return `<div class="ti ${cls}"><div class="dot">${x.done?'✓':x.ic}</div><div class="bx"><div><b>${x===nowIt?'עכשיו':x.time} · ${esc(x.t)}</b><small>${sub}</small></div>${act}<span class="pt">+${x.pt}</span></div></div>`};
+ const doneC=T.filter(x=>x.done).length;
+ return `${endBanner()}${vSummaryCard()}
+ <div class="xpc"><div class="row sp"><span><b>שלב ${L+1}:</b> ${LEVELS[L][1]}</span><span style="color:var(--gold)">${nx?`עוד ${nf(nx[0]-pts,0)} נק׳ לשלב ${L+2}`:'השלב הגבוה ביותר!'}</span></div><div class="bar"><i style="width:${nx?clamp((pts-base)/(nx[0]-base)*100,0,100):100}%"></i></div></div>
+ <div class="tlc"><div class="row sp"><h2>היום שלי</h2><span class="mut">${doneC}/${T.length} · ${dayPts(t)} נק׳ היום</span></div>
+  <div class="kcal"><span>🍽️ ${nf(e.k,0)} / ${nf(c.target,0)} קק״ל</span><div class="bar"><i style="width:${clamp(e.k/c.target*100,0,100)}%"></i></div></div>
+  <div class="tl">${T.map(row).join('')}</div>
+  <div class="tmore">${go('food','log','יומן אוכל')}${go('food','menu','תפריט וקניות')}${go('progress','badges','הישגים')}</div>
+ </div>
+ <div class="tiles one">${vTipTile()}</div>`;
 }
 function woToday(){
  const t=today();
@@ -1142,14 +1287,14 @@ function vWorkout(part){
  </div>`;
  if(part==='plan')return plan;
  return `<div class="card solo">
-  <div class="wohead"><div><small>שבוע ${wk} / 8${work?' · יום אימון':' · יום מנוחה פעילה'}</small><h2 style="margin:0">${work?'אימון גוף מלא':'האימון הבא: '+esc(days[0]||'')}</h2></div>${work?`<span class="pill" id="sessPill">${mmss(w.start?((w.end||Date.now())-w.start)/1000:0)}</span>`:''}</div>
+  <div class="wohead"><div><small>${realWeek()>8?`שבוע ${realWeek()} · רמה מלאה`:`שבוע ${wk} / 8`}${work?' · יום אימון':' · יום מנוחה פעילה'}</small><h2 style="margin:0">${work?'אימון גוף מלא':'האימון הבא: '+esc(days[0]||'')}</h2></div>${work?`<span class="pill" id="sessPill">${mmss(w.start?((w.end||Date.now())-w.start)/1000:0)}</span>`:''}</div>
   ${work?'':`<div class="setcur" style="margin:0 0 14px"><h4>היום: הליכה מהירה 30 דקות</h4><button class="${w.walk?'':'ghost'}" data-act="walk" style="width:100%">${w.walk?'✓ הלכתי היום':'סמן שהלכתי'}</button></div>`}
   <div class="strip" role="tablist">${EX.map(x=>`<button class="thumb ${x.k===exSel?'on':''} ${work&&doneN(w,x.k)>=setsN(w,x.k)?'done':''}" role="tab" aria-selected="${x.k===exSel}" data-act="exsel" data-k="${x.k}"><span class="tb">${icon(x.k)}</span>${x.n}</button>`).join('')}</div>
   <div class="exinfo"><span class="tb">${icon(e.k)}</span><details><summary>${e.n}</summary><p style="margin:8px 0 4px">${esc(e.tip)}</p><p class="mut" style="margin:0">${esc(e.easy)}</p></details></div>
   <div class="chips" style="margin:6px 4px 0">${MUSC[e.k]} · ${n} סטים × ${target} חזרות</div>
   ${work?rows:''}
   ${work&&exDone?`<p style="color:var(--good);font-weight:700;margin:12px 0 0">${nextEx?'התרגיל הושלם!':'האימון של היום הושלם. כל הכבוד!'}</p>${nextEx?`<button data-act="exsel" data-k="${nextEx.k}" style="width:100%;margin-top:8px">לתרגיל הבא: ${nextEx.n}</button>`:''}`:''}
-  ${work?`<div class="twin"><button data-act="addset">+ הוסף סט</button><button data-act="rmset">− הסר סט</button></div>
+  ${work?`<details class="woopts"><summary>התאמות: הוספה או הסרה של סט</summary><div class="twin"><button data-act="addset">+ הוסף סט</button><button data-act="rmset">− הסר סט</button></div></details>
   <div class="prog"><div class="row sp"><span>משך האימון</span><b id="sessT">${mmss(w.start?((w.end||Date.now())-w.start)/1000:0)}</b></div><div class="row sp"><span>התקדמות</span><b>${dn}/${tot}</b></div><div class="bar"><i style="width:${tot?dn/tot*100:0}%"></i></div></div>`:''}
   <p class="mut">חימום של 3 דקות לפני: קפיצות במקום וסיבובי ידיים. כאב חד, סחרחורת או לחץ בחזה: עוצרים מיד.</p>
  </div>`;
@@ -1164,7 +1309,7 @@ function workoutAct(a,b){
   const all=EX.every(x=>(x.k===e.k?arr:(w.sets[x.k]||[])).slice(0,setsN(w,x.k)).filter(Boolean).length>=setsN(w,x.k));
   if(all)w.end=Date.now();
   put('workouts',t,w);
-  if(all){restEnd=0;showRest();celebrate()}else startRest(60);
+  if(all){restEnd=0;showRest();celebrate();woCeleb=true}else startRest(60);
   refresh();return}
  if(a==='undo'){arr[+b.dataset.i]=null;w.sets[e.k]=arr;delete w.end;put('workouts',t,w);refresh();return}
  if(a==='addset'||a==='rmset'){const nn=clamp(n+(a==='addset'?1:-1),1,8);w.n[e.k]=nn;w.sets[e.k]=arr.slice(0,nn);
@@ -1214,14 +1359,14 @@ function drawChart(){
 }
 const chartRO=new ResizeObserver(()=>{if(view==='progress'&&sub.progress==='weight'&&state.profile&&$('#chart'))drawChart()});chartRO.observe(document.body);
 function vProfile(){
- const p=state.profile||{sex:cur?.sex||'m',age:'',height:'',startWeight:'',activity:1.2,goalKg:8,targetDate:TARGET_DEFAULT};
+ const p=state.profile||{sex:cur?.sex||'m',age:'',height:'',startWeight:'',activity:1.2,goalKg:8,targetDate:defTarget()};
  const c=calc();
  const res=c?`<div class="card" style="margin-top:16px"><h2>החישוב שלך</h2>
   <div class="fields">
    ${[['חילוף חומרים במנוחה',nf(c.bmr,0)+' קק״ל'],['הוצאה יומית משוערת',nf(c.tdee,0)+' קק״ל'],['יעד יומי',nf(c.target,0)+' קק״ל'],['גירעון יומי',nf(c.def,0)+' קק״ל'],['חלבון / שומן / פחמימה',c.protein+' / '+c.fat+' / '+c.carbs+' גרם'],['BMI עכשיו',nf(c.bmi)],['צפי ירידה עד היעד',nf(p.startWeight-c.w+c.projLeft)+' ק״ג'],['ימים שנותרו',c.daysLeft]].map(([a,b])=>`<div><div class="mut">${a}</div><b style="font-size:20px">${b}</b></div>`).join('')}
   </div>
-  <div class="warn">${c.limited?`<b>שימו לב:</b> כדי לרדת ${p.goalKg} ק״ג עד תאריך היעד צריך גירעון של כ-${nf(c.reqDef,0)} קק״ל ביום, יותר מהטווח הבטוח עבורך (עד כ-${nf(c.maxDef,0)} קק״ל, בלי לרדת מתחת ל-${c.floor} קק״ל ביום). האפליקציה מגבילה את הגירעון, ולכן הצפי הוא כ-${nf(p.startWeight-c.w+c.projLeft)} ק״ג. אפשר להתקרב ליעד בעזרת הליכה יומית של 45–60 דקות (כ-250–350 קק״ל), וזו עדיין התקדמות מצוינת שאפשר להמשיך אחרי התאריך.`:`הקצב שלך בטווח הבטוח (עד כ-1% ממשקל הגוף בשבוע).`} ירידה של 10 ק״ג ב-8 שבועות היא יעד שאפתני. חלק מהירידה בשבועות הראשונים הוא מים. לפני שינוי משמעותי בתזונה, ובמיוחד עם מצב רפואי או תרופות, כדאי להתייעץ עם רופא או דיאטנית.</div></div>`:'';
- return `<div class="card"><h2>${state.profile?'הפרטים שלי':'תוכנית חדשה ל'+esc(cur?.name||'')+': כמה פרטים'}</h2>
+  <div class="warn">${c.limited?`<b>שימו לב:</b> כדי לרדת ${p.goalKg} ק״ג עד תאריך היעד צריך גירעון של כ-${nf(c.reqDef,0)} קק״ל ביום, יותר מהטווח הבטוח עבורך (עד כ-${nf(c.maxDef,0)} קק״ל, בלי לרדת מתחת ל-${c.floor} קק״ל ביום). האפליקציה מגבילה את הגירעון, ולכן הצפי הוא כ-${nf(p.startWeight-c.w+c.projLeft)} ק״ג. אפשר להתקרב ליעד בעזרת הליכה יומית של 45–60 דקות (כ-250–350 קק״ל), וזו עדיין התקדמות מצוינת שאפשר להמשיך אחרי התאריך.`:`הקצב שלך בטווח הבטוח (עד כ-1% ממשקל הגוף בשבוע).`} ${(()=>{const wk=Math.max(1,Math.round(c.totalDays/7)),r=p.goalKg/wk;return `ירידה של ${nf(p.goalKg)} ק״ג ב-${wk} שבועות ${r>p.startWeight*0.008?'היא יעד שאפתני.':'היא קצב סביר.'}`})()} חלק מהירידה בשבועות הראשונים הוא מים. לפני שינוי משמעותי בתזונה, ובמיוחד עם מצב רפואי או תרופות, כדאי להתייעץ עם רופא או דיאטנית.</div></div>`:'';
+ return `${endBanner()}<div class="card"><h2>${state.profile?'הפרטים שלי':'תוכנית חדשה ל'+esc(cur?.name||'')+': כמה פרטים'}</h2>
  <form id="pform">
   <div class="fields">
    <div><label for="pname">שם משתמש</label><input id="pname" maxlength="24" value="${esc(cur?.name||'')}" required></div>
@@ -1230,7 +1375,7 @@ function vProfile(){
    <div><label for="ph">גובה (ס״מ)</label><input id="ph" type="number" inputmode="numeric" min="120" max="230" value="${esc(p.height)}" required></div>
    <div><label for="pw">משקל התחלתי (ק״ג)</label><input id="pw" type="number" step="0.1" inputmode="decimal" min="35" max="300" value="${esc(p.startWeight)}" required></div>
    <div><label for="pact">רמת פעילות</label><select id="pact">${ACT.map(([v,t])=>`<option value="${v}" ${+p.activity===v?'selected':''}>${t}</option>`).join('')}</select></div>
-   <div><label for="pg">כמה ק״ג לרדת: <span id="pgv">${p.goalKg}</span></label><input id="pg" type="range" min="7" max="10" step="0.5" value="${p.goalKg}" style="padding:0"></div>
+   <div><label for="pg">כמה ק״ג לרדת: <span id="pgv">${p.goalKg}</span></label><input id="pg" type="range" min="1" max="30" step="0.5" value="${p.goalKg}" style="padding:0"></div>
    <div><label for="pt">תאריך יעד</label><input id="pt" type="date" value="${esc(p.targetDate)}" required></div>
   </div>
   <div class="row" style="margin-top:16px"><button>${state.profile?'עדכן חישוב':'צור לי תוכנית'}</button>${state.profile?'<button type="button" class="ghost" data-act="restart">התחל תוכנית מהיום</button>':''}<button type="button" class="ghost" data-act="switch">החלפת משתמש</button></div>
@@ -1305,7 +1450,7 @@ async function cutout(b64){
 async function store(blob){const r=await assets.upload(blob);const u=typeof r?.url==='string'&&r.url.startsWith('/_blob/')?r.url:'/_blob/'+encodeURIComponent(r.id);return u}
 function genDraw(){const el=$('#genbox');if(el)el.innerHTML=vGen()}
 function vGen(){
- if(!mcp)return '<p class="mut">יצירת דמות מתמונה לא זמינה בגרסת האתר. אפשר לבחור מהדמויות שלמעלה.</p>';
+ if(!mcp)return '<p class="mut">יצירת דמות מתמונה עובדת כשהאפליקציה פתוחה ב-Claude, בחשבון שמחובר ל-Zapier עם Google AI Studio (Gemini).</p>';
  if(!gen)return `<button data-act="chnew">צור דמות מתמונה</button><p class="mut" style="margin-top:8px">מעלים תמונה ברורה של הפנים או של כל הגוף, ו-Gemini יוצר דמות תלת-ממד שדומה לכם. התמונה נשלחת ל-Gemini דרך החיבור שלכם ל-Zapier.</p>`;
  const g=gen,cancel='<button class="ghost" data-act="gcancel">ביטול</button>';
  if(g.step==='detect')return '<p>בודק את התמונה…</p>';
@@ -1317,17 +1462,17 @@ function vGen(){
   <button type="button" class="gph" data-act="gtap" aria-label="סימון האדם בתמונה"><img src="${g.photo}" alt="התמונה שהועלתה">${boxes}${dot}</button>
   <div class="row">${many&&g.sel<0&&!g.tap?'<button disabled>המשך</button>':'<button data-act="gnext">המשך</button>'}${cancel}</div>`}
  if(g.step==='base')return '<p>יוצר את הדמות שלכם… זה לוקח בערך חצי דקה.</p><div class="gbar"><i style="width:30%"></i></div>';
- if(g.step==='review')return `<p><b>זו הדמות. היא דומה לכם?</b></p><img class="gprev" src="data:image/png;base64,${g.base}" alt="הדמות שנוצרה"><div class="row"><button data-act="gall">כן, צור את כל המצבים</button><button class="ghost" data-act="gnext">נסה שוב</button>${cancel}</div>`;
+ if(g.step==='review')return `<p><b>זו הדמות. היא דומה לכם?</b></p><img class="gprev" src="data:image/png;base64,${g.base}" alt="הדמות שנוצרה"><div class="row"><button data-act="gall">כן, צור את כל המצבים</button><button class="ghost" data-act="gnext">לנסות שוב</button>${cancel}</div>`;
  if(g.step==='states')return `<p>יוצר את מצבי הדמות (גוף, נפנוף, עצוב, כוח, אגרופים): ${g.done} מתוך ${g.total}. זה לוקח כמה דקות, אפשר להמשיך להשתמש באפליקציה.</p><div class="gbar"><i style="width:${Math.round(g.done/g.total*100)}%"></i></div>`;
  if(g.step==='done')return `<p style="color:var(--good);font-weight:700">הדמות מוכנה ונבחרה!${g.miss?' חלק מהמצבים לא נוצרו, ובמקומם מוצגת הדמות הרגילה.':''}</p><button class="ghost" data-act="gcancel">סגור</button>`;
- return `<p class="lmsg">${esc(g.msg||'')}</p><div class="row">${g.retry?`<button data-act="${g.retry}">נסה שוב</button>`:''}${cancel}</div>`;
+ return `<p class="lmsg">${esc(g.msg||'')}</p><div class="row">${g.retry?`<button data-act="${g.retry}">לנסות שוב</button>`:''}${cancel}</div>`;
 }
 function vChar(){
  if(!cur)return '';
  const sel=chOf(cur),def=(sexSel||cur.sex)==='f'?'f':'m';
  // each user sees only their own look-alike sets
  const mine=c=>c.owner?c.owner===cur.id:('g:'+c.id===sel);
- const opts=[['',def==='f'?'רגילה':'רגיל',chSrc(def,'neutral')],...(false?[['u1',BUILTIN.u1.name,chSrc('u1','neutral')]]:[]),...chars.filter(mine).map(c=>['g:'+c.id,c.name,chSrc('g:'+c.id,'neutral')])];
+ const opts=[['',def==='f'?'רגילה':'רגיל',chSrc(def,'neutral')],...(cur.legacy||sel==='u1'?[['u1',BUILTIN.u1.name,chSrc('u1','neutral')]]:[]),...chars.filter(mine).map(c=>['g:'+c.id,c.name,chSrc('g:'+c.id,'neutral')])];
  const on=k=>k===sel||(k===''&&!opts.some(o=>o[0]===sel));
  return `<div class="card" style="margin-top:16px"><h2>הדמות שלי</h2><div class="plist" role="radiogroup" aria-label="בחירת דמות">${opts.map(([k,l,src])=>`<button type="button" role="radio" aria-checked="${on(k)}" class="pcard ${on(k)?'on':''}" data-act="chpick" data-k="${esc(k)}"><span class="pav">${src?`<img src="${esc(src)}" alt="">`:FEM_AV}</span><b>${esc(l)}</b></button>`).join('')}</div><div id="genbox" style="margin-top:14px">${vGen()}</div></div>`;
 }
@@ -1399,9 +1544,16 @@ document.addEventListener('click',async ev=>{
  const sb=ev.target.closest('[data-sex]');if(sb){sexSel=sb.dataset.sex;charSex(sexSel);document.querySelectorAll('[data-sex]').forEach(b=>b.classList.toggle('on',b===sb));return}
  const b=ev.target.closest('[data-act]');if(!b)return;
  const a=b.dataset.act,t=today();
+ if(b.closest('#sheet'))closeSheet();
+ if(a==='shclose')return;
+ if(a==='fab'){ev.preventDefault();fabSheet();return}
+ if(a==='fwater'){const d={...(state.days[t]||{})};d.water=(d.water||0)+1;put('days',t,d);refresh();return}
+ if(a==='fwrite'||a==='fphoto'){sub.food='log';try{localStorage.setItem('wl-sub',JSON.stringify(sub))}catch(e){}if(location.hash==='#food')route();else location.hash='food';
+  if(a==='fphoto')$('#file').click();else setTimeout(()=>{const f=$('#ftext');if(f){f.focus();f.scrollIntoView({block:'center'})}},250);return}
  if(a==='water'){const d={...(state.days[t]||{})};d.water=Math.max(0,(d.water||0)+ +b.dataset.d);put('days',t,d);renderView();setMood()}
  else if(a==='ate'){const m=b.dataset.m,r=recipeFor(t,m),now=new Date();put('food','f'+Date.now(),{date:t,time:pad(now.getHours())+':'+pad(now.getMinutes()),name:r.n,kcal:r.kcal,p:r.prot,plan:m});refresh()}
- else if(a==='unplan'||a==='fdel'){put('food',b.dataset.id,null);refresh()}
+ else if(a==='unplan'||a==='fdel'){delUndo('food',b.dataset.id,null,a==='unplan'?'הסימון בוטל':'הפריט נמחק');refresh()}
+ else if(a==='undodel'){$('#undobar').classList.remove('on');clearTimeout(undoT);const f=undoFn;undoFn=null;if(f)f()}
  else if(a==='swap'){const d=menuDate,x={...(state.days[d]||{})};x.swaps={...(x.swaps||{})};x.swaps[b.dataset.m]=(x.swaps[b.dataset.m]||0)+1;put('days',d,x);renderView()}
  else if(a==='mday'){menuDate=addDays(menuDate,+b.dataset.d);renderView()}
  else if(['exsel','rep','finish','undo','addset','rmset'].includes(a))workoutAct(a,b)
@@ -1409,16 +1561,17 @@ document.addEventListener('click',async ev=>{
  else if(a==='restskip'){restEnd=0;showRest()}
  else if(a==='steps'){const d={...(state.days[t]||{})};d.steps=clamp((d.steps||0)+ +b.dataset.d,0,100000);put('days',t,d);refresh()}
  else if(a==='sumok'){const k=b.dataset.k,d={...(state.days[k]||{})};d.sumSeen=1;put('days',k,d);renderView()}
- else if(a==='bdel'){put('body',b.dataset.k,null);refresh()}
- else if(a==='tsave'){const w=+b.dataset.w,o={date:t};document.querySelectorAll('[data-test]').forEach(i=>{if(i.value!=='')o[i.dataset.test]=Math.round(+i.value)});put('tests',String(w),o);refresh()}
+ else if(a==='bdel'){delUndo('body',b.dataset.k,null,'המדידה נמחקה');refresh()}
+ else if(a==='tsave'){const w=+b.dataset.w,o={date:t};let n=0;document.querySelectorAll('[data-test]').forEach(i=>{if(i.value!==''){o[i.dataset.test]=Math.round(+i.value);n++}});if(!n){toast('מלאו לפחות תוצאה אחת');return}put('tests',String(w),o);toast('המבחן נשמר');refresh()}
  else if(a==='xq'){const x=xMeta(b.dataset.k),i=$('#xtext');if(i){i.value=(x[2]==='חזרות'?'20 ':x[2]==='שניות'?'60 שניות ':'20 דקות ')+x[1];i.focus();i.select()}}
- else if(a==='xdel'){const w=JSON.parse(JSON.stringify(state.workouts[t]||{}));(w.extra||[]).splice(+b.dataset.i,1);put('workouts',t,w);refresh()}
+ else if(a==='xdel'){const w=JSON.parse(JSON.stringify(state.workouts[t]||{}));(w.extra||[]).splice(+b.dataset.i,1);delUndo('workouts',t,w,'הפעילות נמחקה');refresh()}
  else if(a==='sub'){sub[view]=b.dataset.s;try{localStorage.setItem('wl-sub',JSON.stringify(sub))}catch(e){}renderView();window.scrollTo(0,0)}
  else if(a==='go'){sub[b.dataset.v]=b.dataset.s||sub[b.dataset.v];try{localStorage.setItem('wl-sub',JSON.stringify(sub))}catch(e){}if(location.hash==='#'+b.dataset.v)route();else location.hash=b.dataset.v;window.scrollTo(0,0)}
  else if(a==='walk'){const w={...(state.workouts[t]||{})};w.walk=!w.walk;put('workouts',t,w);refresh();if(w.walk)celebrate()}
  else if(a==='lvl'){const p={...state.profile};p.level=clamp((p.level||0)+ +b.dataset.d,-3,3);put('profile','p',p);renderView()}
- else if(a==='wdel'){put('weights',b.dataset.k,null);refresh()}
- else if(a==='restart'){const p={...state.profile};const w=curWeight();p.startDate=t;p.startWeight=w;p.level=0;put('profile','p',p);put('weights',t,w);refresh()}
+ else if(a==='wdel'){delUndo('weights',b.dataset.k,null,'השקילה נמחקה');refresh()}
+ else if(a==='restart'){openSheet(`<h3>להתחיל מסע חדש מהיום?</h3><p class="mut" style="margin-bottom:16px">נקודת ההתחלה תעבור להיום ולמשקל הנוכחי, והרמה תתאפס. היסטוריית השקילות והאוכל נשארת.</p><div class="row" style="justify-content:center;gap:10px"><button type="button" data-act="restartok">כן, להתחיל מחדש</button><button type="button" class="ghost" data-act="shclose">ביטול</button></div>`)}
+ else if(a==='restartok'){const p={...state.profile};const w=curWeight();p.startDate=t;p.startWeight=w;p.level=0;put('profile','p',p);put('weights',t,w);refresh()}
  else if(a==='chpick'){if(!cur)return;cur.ch=b.dataset.k;savePlayer(cur);setChar(charKey(cur));renderView()}
  else if(a==='chnew'){$('#cfile').click()}
  else if(a==='gtap')genTap(ev,b)
@@ -1429,7 +1582,7 @@ document.addEventListener('click',async ev=>{
  else if(a==='tipcat'){tipCat=b.dataset.c;bankTip(tipCat);renderView()}
  else if(a==='tipnext'){bankTip(tipCat);renderView()}
  else if(a==='lmode'){loginMode=b.dataset.m;setPwFor=null;loginMsg='';showLogin()}
- else if(a==='switch'){flush();cur=null;state=blank();loginMsg='';loginMode='in';setPwFor=null;showLogin();const n=$('#lname');if(n)n.value='';window.scrollTo(0,0)}
+ else if(a==='switch'){flush();try{localStorage.removeItem(LSC)}catch(e){}cur=null;state=blank();loginMsg='';loginMode='in';setPwFor=null;showLogin();const n=$('#lname');if(n)n.value='';window.scrollTo(0,0)}
  else if(a==='ftext'){const txt=$('#ftext').value.trim();if(!txt)return;await analyze(txt,null)}
  else if(a==='photo'){$('#file').click()}
  else if(a==='prm'){pending.items.splice(+b.dataset.i,1);renderView()}
@@ -1442,8 +1595,10 @@ document.addEventListener('input',ev=>{
  if(el.id==='pg'){$('#pgv').textContent=el.value;return}
  if(el.dataset.pi!=null&&pending?.items){
   const it=pending.items[+el.dataset.pi],f=el.dataset.f;
-  if(f==='grams'&&+it.grams>0&&+el.value>0){const r=+el.value/+it.grams;it.kcal=Math.round(it.kcal*r);it.p=Math.round(it.p*r);const k=el.closest('tr').querySelector('[data-f=kcal]');if(k)k.value=it.kcal}
-  it[f]=f==='name'?el.value:el.value;
+  if(f==='grams'){if(it.kg==null&&+it.grams>0&&+it.kcal>0){it.kg=+it.kcal/+it.grams;it.pg=(+it.p||0)/+it.grams}
+   if(it.kg!=null&&+el.value>0){it.kcal=Math.round(it.kg*+el.value);it.p=Math.round(it.pg*+el.value);const k=el.closest('tr').querySelector('[data-f=kcal]');if(k)k.value=it.kcal}}
+  if(f==='kcal'&&+it.grams>0&&+el.value>=0){const oldK=+it.kcal||0;it.kg=+el.value/+it.grams;it.pg=oldK>0?(+it.p||0)/oldK*it.kg:(it.pg||0)}
+  it[f]=el.value;
   const tot=pending.items.reduce((a,x)=>a+(+x.kcal||0),0);const pt=$('#ptot');if(pt)pt.textContent='סה״כ '+nf(tot,0)+' קק״ל';
  }
 });
@@ -1456,8 +1611,8 @@ document.addEventListener('submit',ev=>{
   if(!nm||players.some(x=>x!==cur&&sameName(x.name,nm))){$('#pname').setCustomValidity(nm?'השם הזה כבר תפוס':'כתבו שם');$('#pname').reportValidity();$('#pname').setCustomValidity('');return}
   if(nm!==cur.name){cur.name=nm;savePlayer(cur);$('#who').textContent=nm}
   const old=state.profile;
-  const p={...(old||{}),sex:sexSel||old?.sex||cur.sex||'m',age:+$('#pa').value,height:+$('#ph').value,startWeight:+$('#pw').value,activity:+$('#pact').value,goalKg:+$('#pg').value,targetDate:$('#pt').value||TARGET_DEFAULT,startDate:old?.startDate||t,level:old?.level||0};
-  if(diffDays(t,p.targetDate)<7){$('#pt').setCustomValidity('תאריך היעד צריך להיות לפחות שבוע קדימה');$('#pt').reportValidity();$('#pt').setCustomValidity('');return}
+  const p={...(old||{}),sex:sexSel||old?.sex||cur.sex||'m',age:+$('#pa').value,height:+$('#ph').value,startWeight:+$('#pw').value,activity:+$('#pact').value,goalKg:+$('#pg').value,targetDate:$('#pt').value||defTarget(),startDate:old?.startDate||t,level:old?.level||0};
+  if((!old||p.targetDate!==old.targetDate)&&diffDays(t,p.targetDate)<7){$('#pt').setCustomValidity('תאריך היעד צריך להיות לפחות שבוע קדימה');$('#pt').reportValidity();$('#pt').setCustomValidity('');return}
   put('profile','p',p);
   if(!old||!Object.keys(state.weights).length)put('weights',p.startDate,p.startWeight);
   else if(old.startWeight!==p.startWeight&&state.weights[p.startDate]!=null)put('weights',p.startDate,p.startWeight);
@@ -1465,9 +1620,9 @@ document.addEventListener('submit',ev=>{
   refresh();if(!old){location.hash='today'}
  }
  if(f.id==='xform'){const r=parseExtra($('#xtext').value);if(!r||r.amt<=0||r.amt>5000){xMsg='לא הבנתי. כתבו מספר ושם תרגיל, למשל: 15 סקווטים או 20 דקות הליכה.';renderView();return}addExtra(r.k,r.amt)}
- if(f.id==='sform'){const v=Math.round(+$('#stp').value);if(v>=0&&v<=100000){const d={...(state.days[t]||{})};d.steps=v;put('days',t,d);refresh()}}
- if(f.id==='bform'){const v=+$('#wst').value;if(v>=40&&v<=200){put('body',t,{waist:v});refresh()}}
- if(f.id==='wform'){const v=+$('#wkg').value;if(v>30&&v<350){put('weights',t,v);refresh()}}
+ if(f.id==='sform'){const v=Math.round(+$('#stp').value);if(v>=0&&v<=100000){const d={...(state.days[t]||{})};d.steps=v;put('days',t,d);refresh()}else badVal('#stp','מספר צעדים בין 0 ל-100,000')}
+ if(f.id==='bform'){const v=+$('#wst').value;if(v>=40&&v<=200){put('body',t,{waist:v});refresh()}else badVal('#wst','היקף מותניים בין 40 ל-200 ס״מ')}
+ if(f.id==='wform'){const v=+$('#wkg').value;if(v>30&&v<350){put('weights',t,v);refresh();toast('השקילה נשמרה')}else badVal('#wkg','משקל בין 30 ל-350 ק״ג. בדקו את המספר.')}
 });
 $('#file').addEventListener('change',async ev=>{const file=ev.target.files[0];ev.target.value='';if(file)await analyze($('#ftext')?.value.trim()||'',file)});
 async function analyze(text,file){
@@ -1478,7 +1633,7 @@ async function analyze(text,file){
  try{const r=await askFood(text,blob);pending={items:r.items,note:r.note||'הערכה בלבד. אפשר לשנות גרמים וקלוריות לפני השמירה.',photo,text}}
  catch(e){
   const code=e&&e.code;
-  if(code==='not_granted'){sample=null;pending={items:localGuess(text),note:'בלי חיבור ל-AI ההערכה מבוססת על מאגר בסיסי.',photo}}
+  if(code==='not_granted'){sample=null;pending={items:localGuess(text),note:'בלי גישה ל-Claude ההערכה מבוססת על מאגר בסיסי.',photo}}
   else pending={err:code==='rate_limited'?'יותר מדי בקשות כרגע. נסו שוב בעוד דקה.':'הניתוח נכשל. נסו שוב או כתבו את המאכלים בטקסט.',photo};
  }
  renderView();
@@ -1574,7 +1729,7 @@ stage.addEventListener('pointerleave',()=>{px=py=0});
 }
 
 setSync('local');
-showLogin();
+{let lastId=null;try{lastId=localStorage.getItem(LSC)}catch(e){}const lp=lastId&&players.find(p=>p.id===lastId&&p.pw);if(lp)enter(lp);else showLogin()}
 }
 </script>
 </body>
